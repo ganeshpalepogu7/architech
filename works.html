@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ganesh – Works</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav-container">
+      <h1 class="logo">Ganesh</h1>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="projects.html">Projects</a></li>
+        <li><a href="works.html" class="active">Works</a></li>
+        <li><a href="#contact">Contact</a></li>
+        <li class="theme-toggle"><button id="themeBtn">🌓</button></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="grid-container">
+    <section class="works" id="works">
+      <h2>My Works</h2>
+      <ul class="work-list">
+        <li><strong>Project Alpha</strong> – A responsive e‑commerce site built with HTML, CSS Grid, and JavaScript.</li>
+        <li><strong>Dashboard Beta</strong> – Interactive data dashboard using Flexbox layout and CSS variables.</li>
+        <li><strong>Portfolio Gamma</strong> – This very portfolio, demonstrating modern CSS techniques.</li>
+      </ul>
+    </section>
+    <section class="contact" id="contact">
+      <h3>Contact</h3>
+      <p>Email: <a href="mailto:ganeshpalepogu7@gmail.com">ganeshpalepogu7@gmail.com</a></p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>© 2026 Ganesh. All rights reserved.</p>
+  </footer>
+
+  <script>
+    // Theme toggle script (same as index.html)
+    const btn = document.getElementById('themeBtn');
+    const root = document.documentElement;
+    const current = localStorage.getItem('theme') || 'light';
+    root.dataset.theme = current;
+    btn.textContent = current === 'dark' ? '☀️' : '🌓';
+    btn.addEventListener('click', () => {
+      const newTheme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+      root.dataset.theme = newTheme;
+      localStorage.setItem('theme', newTheme);
+      btn.textContent = newTheme === 'dark' ? '☀️' : '🌓';
+    });
+  </script>
+</body>
+</html>
